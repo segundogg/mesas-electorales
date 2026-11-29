@@ -245,8 +245,8 @@ async function buscar(fila){
     const r = await api("/mesa", q);
     if(r.tipo === "mesa") renderMesa(r, q);
     else if(r.tipo === "varias") renderVarias(r.opciones);
-    else fail("No encontramos esa dirección. Prueba con solo la palabra principal de la calle (p. ej. \"Delicias\") y revisa el número.");
-  }catch(e){ fail("No hemos podido consultar al INE ahora mismo.", true); }
+    else fail("El INE no encuentra esa dirección. Prueba solo con la palabra principal de la calle (p. ej. \"Delicias\"), sin código postal, y revisa el número.", true);
+  }catch(e){ fail("La web del INE no responde ahora mismo (hoy está muy cargada). Vuelve a intentarlo en un minuto o consulta directamente:", true); }
   setBusy(false);
 }
 function renderVarias(ops){
