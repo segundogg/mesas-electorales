@@ -92,7 +92,7 @@ footer{color:var(--mute);font-size:.75rem;text-align:center;margin-top:18px}
 <p class="sub">Tu mesa y tu colegio electoral, con los datos oficiales del INE.</p>
 <nav class="tabs" role="tablist">
   <button role="tab" id="tb-mesa" aria-selected="true">Dónde voto</button>
-  <button role="tab" id="tb-res" aria-selected="false">Resultados</button>
+  <button role="tab" id="tb-res" aria-selected="false">Resultados anteriores</button>
 </nav>
 <div id="t-mesa">
 <section class="card">
@@ -102,14 +102,14 @@ footer{color:var(--mute);font-size:.75rem;text-align:center;margin-top:18px}
       <div><label for="mun">Municipio</label><select id="mun"><option value="079" selected>MADRID</option></select></div>
     </div>
     <label for="via">Calle</label>
-    <input id="via" placeholder="Embajadores" autocapitalize="words" enterkeyhint="next">
+    <input id="via" autocapitalize="words" enterkeyhint="next">
     <div class="hint">Solo el nombre, sin "Calle", "Paseo"…</div>
     <div class="row">
-      <div><label for="num">Número</label><input id="num" inputmode="numeric" placeholder="113" enterkeyhint="next"></div>
-      <div><label for="ini">Inicial 1.er apellido</label><input id="ini" maxlength="1" placeholder="G" autocapitalize="characters" enterkeyhint="next"></div>
+      <div><label for="num">Número</label><input id="num" inputmode="numeric" enterkeyhint="next"></div>
+      <div><label for="ini">Inicial 1.er apellido</label><input id="ini" maxlength="1" autocapitalize="characters" enterkeyhint="next"></div>
     </div>
     <label for="cp">Código postal <span class="opt">(opcional)</span></label>
-    <input id="cp" inputmode="numeric" maxlength="5" placeholder="28045" enterkeyhint="search">
+    <input id="cp" inputmode="numeric" maxlength="5" enterkeyhint="search">
     <div style="height:16px"></div>
     <button class="btn" type="submit" id="go">Buscar mi mesa</button>
   </form>
@@ -125,7 +125,7 @@ footer{color:var(--mute);font-size:.75rem;text-align:center;margin-top:18px}
   <p class="hint" style="margin-top:-4px">Por ahora solo hay datos del distrito de Arganzuela (Madrid).</p>
   <form id="rf" autocomplete="off">
     <label for="rsec">Sección o código del INE</label>
-    <input id="rsec" placeholder="59  ó  02-059-U" enterkeyhint="search">
+    <input id="rsec" enterkeyhint="search">
     <div style="height:14px"></div>
     <button class="btn" type="submit">Ver resultados</button>
   </form>
@@ -210,7 +210,7 @@ $("rf").addEventListener("submit", e => {
     if(+code[1] !== 2) return fail("Ese código es del distrito " + (+code[1]) + ". Solo hay datos de Arganzuela (distrito 02).");
     sec = +code[2]; mesa = code[3] || null;
   } else if(/^\d{1,3}$/.test(raw)) sec = +raw;
-  else return fail("Escribe el número de sección (p. ej. 59) o el código del INE (p. ej. 02-059-U).");
+  else return fail("Escribe el número de sección (p. ej. 12) o el código del INE (p. ej. 02-012-A).");
   if(!mesasOf(sec).length) return fail("No hay datos de la sección " + sec + " en Arganzuela.");
   renderRes(sec, mesa);
 });
