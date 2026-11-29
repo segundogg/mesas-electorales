@@ -216,7 +216,7 @@ $("rf").addEventListener("submit", e => {
 });
 function openRes(sec, mesa){ showTab("res"); $("rsec").value = "02-" + String(sec).padStart(3,"0") + "-" + mesa; renderRes(sec, mesa); window.scrollTo({top:0}); }
 // URL del intermediario (Cloudflare Worker). Cámbiala tras desplegarlo.
-const API = "https://mesas-ine.TUCUENTA.workers.dev";
+const API = "https://shrill-dust-e12bmesas-ine.segundogg.workers.dev";
 const INE_URL = "https://sede.ine.gob.es/ce-mesas/presentacion";
 const fail = (t, ine) => { $("err").innerHTML = `<div class="err">${t}${ine ? `<br><a href="${INE_URL}" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Consultar en la web del INE ↗</a>` : ""}</div>`; };
 let last = null;
@@ -290,7 +290,7 @@ $("prov").addEventListener("change", () => loadMunicipios($("prov").value));
 ["via","num","ini"].forEach((id, i, a) => $(id).addEventListener("keydown", e => {
   if(e.key === "Enter"){ e.preventDefault(); $(["num","ini","cp"][i]).focus(); }
 }));
-if(!API.includes("TUCUENTA")) loadMunicipios("28", "079");
+if(API) loadMunicipios("28", "079");
 else fail("Falta configurar el intermediario (API) de esta página.", true);
 </script>
 </body>
