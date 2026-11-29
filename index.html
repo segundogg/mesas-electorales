@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2937">
+<title>Mesas electorales · Arganzuela</title>
+<style>
+:root{--bg:#f5f5f4;--card:#fff;--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--acc:#b91c1c;--accbg:#fef2f2;
+--alta:#15803d;--altabg:#dcfce7;--media:#a16207;--mediabg:#fef9c3;--baja:#57534e;--bajabg:#f5f5f4}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--card:#1c1917;--ink:#f5f5f4;--mute:#a8a29e;--line:#292524;--accbg:#2a1212;
+--altabg:#0f2e1a;--alta:#4ade80;--mediabg:#2e2a0f;--media:#facc15;--bajabg:#292524;--baja:#d6d3d1}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
+padding:calc(16px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:0 auto}
+h1{font-size:1.35rem;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.step{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+ol{margin:6px 0 12px;padding-left:20px;color:var(--mute);font-size:.92rem}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:14px;font:600 1rem system-ui,sans-serif;
+background:var(--acc);color:#fff;text-decoration:none;cursor:pointer}
+.btn.sec{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+input{width:100%;font:500 1.15rem system-ui,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);
+background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--acc);border-color:transparent}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.hint{color:var(--mute);font-size:.8rem;margin-top:4px}
+.err{background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-top:12px}
+.mesa{font-size:2rem;font-weight:800;letter-spacing:.02em;margin:2px 0}
+.local{font-weight:700;font-size:1.05rem}
+.dir{color:var(--mute)}
+.dir a{color:inherit}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.b{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--bajabg);color:var(--baja)}
+.b.Alta{background:var(--altabg);color:var(--alta)}.b.Media{background:var(--mediabg);color:var(--media)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kv div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.kv small{display:block;color:var(--mute);font-size:.75rem}
+.kv b{font-size:1.05rem}
+.el{margin-top:16px}
+.el h3{font-size:.95rem;margin:0 0 2px}
+.el .meta{color:var(--mute);font-size:.8rem;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:92px 1fr 46px;align-items:center;gap:8px;font-size:.88rem;margin:3px 0}
+.bar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar .f{height:100%;border-radius:6px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:.78rem;margin-top:10px}
+.others{margin-top:12px;font-size:.88rem}
+.others summary{cursor:pointer;color:var(--mute)}
+.others table{width:100%;border-collapse:collapse;margin-top:6px}
+.others td{padding:5px 2px;border-top:1px solid var(--line)}
+footer{color:var(--mute);font-size:.75rem;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Mesas electorales · Arganzuela</h1>
+<p class="sub">Encuentra dónde vota cada persona: mesa y colegio.</p>
+
+<section class="card">
+  <div class="step">Paso 1 · Sacar la sección</div>
+  <h2>Consulta oficial del INE</h2>
+  <ol>
+    <li>Provincia y municipio: <b>Madrid</b></li>
+    <li>Calle (sin "Calle"), número, inicial del primer apellido y C.P.</li>
+    <li>Pulsa en la dirección y copia el código <b>Distrito/Sección/Mesa</b> (p. ej. <b>02-059-U</b>)</li>
+  </ol>
+  <a class="btn sec" href="https://sede.ine.gob.es/ce-mesas/presentacion" target="_blank" rel="noopener">Abrir consulta del INE ↗</a>
+</section>
+
+<section class="card">
+  <div class="step">Paso 2 · Ver la mesa</div>
+  <form id="f" autocomplete="off">
+    <label for="sec">Sección o código del INE</label>
+    <input id="sec" inputmode="text" placeholder="59  ó  02-059-U" enterkeyhint="next">
+    <label for="ini">Inicial del primer apellido</label>
+    <input id="ini" maxlength="1" placeholder="G" autocapitalize="characters" enterkeyhint="search">
+    <div class="hint">Sin partículas: "de la Fuente" → F. No hace falta si pegas el código completo.</div>
+    <div style="height:14px"></div>
+    <button class="btn" type="submit">Buscar mesa</button>
+  </form>
+  <div id="err"></div>
+</section>
+
+<section class="card" id="out" hidden></section>
+
+<footer>La mesa depende de la dirección de empadronamiento. Ante la duda, vale lo que diga la tarjeta censal o la consulta con Cl@ve del INE.</footer>
+</main>
+
+<script>
+const DATA = {"mesas":[[1,"U","A-Z","CEIP MARQUES DE MARCENADO","CALLE LINNEO 31","28005 MADRID"],[2,"A","A-I","CEIP MARQUES DE MARCENADO","CALLE LINNEO 31","28005 MADRID"],[2,"B","J-Z","CEIP MARQUES DE MARCENADO","CALLE LINNEO 31","28005 MADRID"],[3,"U","A-Z","CEIP MARQUES DE MARCENADO","CALLE LINNEO 31","28005 MADRID"],[4,"U","A-Z","GIMNASIO MARQUÉS DE MARCENADO","CALLE JUAN DUQUE 42","28005 MADRID"],[5,"U","A-Z","CEIP MARQUES DE MARCENADO","CALLE LINNEO 31","28005 MADRID"],[6,"A","A-K","GIMNASIO MARQUÉS DE MARCENADO","CALLE JUAN DUQUE 42","28005 MADRID"],[6,"B","L-Z","GIMNASIO MARQUÉS DE MARCENADO","CALLE JUAN DUQUE 42","28005 MADRID"],[7,"U","A-Z","GIMNASIO MARQUÉS DE MARCENADO","CALLE JUAN DUQUE 42","28005 MADRID"],[8,"A","A-K","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[8,"B","L-Z","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[9,"A","A-K","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[9,"B","L-Z","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[10,"U","A-Z","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[11,"A","A-K","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[11,"B","L-Z","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[13,"U","A-Z","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[14,"U","A-Z","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[15,"A","A-K","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[15,"B","L-Z","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[16,"A","A-K","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[16,"B","L-Z","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[17,"A","A-K","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[17,"B","L-Z","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[18,"A","A-K","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[18,"B","L-Z","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[19,"A","A-H","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[19,"B","I-Z","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[20,"U","A-Z","CEIP LEGADO CRESPO","PASEO ACACIAS 2","28005 MADRID"],[21,"U","A-Z","CEIP LEGADO CRESPO","PASEO ACACIAS 2","28005 MADRID"],[22,"U","A-Z","CEIP LEGADO CRESPO","PASEO ACACIAS 2","28005 MADRID"],[23,"U","A-Z","CEIP LEGADO CRESPO","PASEO ACACIAS 2","28005 MADRID"],[24,"A","A-K","ETS INGENIERIA Y DISEÑO INDUSTRIAL","RONDA VALENCIA 3","28012 MADRID"],[24,"B","L-Z","ETS INGENIERIA Y DISEÑO INDUSTRIAL","RONDA VALENCIA 3","28012 MADRID"],[25,"U","A-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[26,"A","A-K","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[26,"B","L-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[27,"U","A-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[28,"U","A-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[29,"U","A-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[30,"A","A-I","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[30,"B","J-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[31,"U","A-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[32,"U","A-Z","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[33,"A","A-L","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[33,"B","M-Z","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[34,"U","A-Z","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[35,"U","A-Z","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[36,"U","A-Z","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[37,"A","A-K","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[37,"B","L-Z","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[38,"U","A-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[39,"U","A-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[40,"A","A-K","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[40,"B","L-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[41,"A","A-K","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[41,"B","L-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[42,"A","A-L","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[42,"B","M-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[43,"U","A-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[44,"A","A-L","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[44,"B","M-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[45,"U","A-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[46,"U","A-Z","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[47,"A","A-L","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[47,"B","M-Z","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[48,"U","A-Z","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[49,"A","A-K","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[49,"B","L-Z","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[50,"A","A-K","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[50,"B","L-Z","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[51,"A","A-L","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[51,"B","M-Z","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[52,"A","A-K","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[52,"B","L-Z","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[53,"A","A-L","COLEGIO NUESTRA SEÑORA DE LAS DELICIAS","PASEO DELICIAS 67","28045 MADRID"],[53,"B","M-Z","COLEGIO NUESTRA SEÑORA DE LAS DELICIAS","PASEO DELICIAS 67","28045 MADRID"],[54,"U","A-Z","COLEGIO NUESTRA SEÑORA DE LAS DELICIAS","PASEO DELICIAS 67","28045 MADRID"],[55,"A","A-L","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[55,"B","M-Z","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[56,"U","A-Z","CENTRO CULTURAL CASA DEL RELOJ (NUEVA DEPENDENCIA)","PASEO CHOPERA 6","28045 MADRID"],[57,"A","A-L","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[57,"B","M-Z","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[58,"A","A-K","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[58,"B","L-Z","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[59,"U","A-Z","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[60,"A","A-K","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[60,"B","L-Z","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[61,"U","A-Z","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[62,"U","A-Z","CENTRO DE EDUCACION DE ADULTOS ARGANZUELA","CALLE BATALLA DEL SALADO 29","28045 MADRID"],[63,"A","A-L","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[63,"B","M-Z","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[64,"A","A-K","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[64,"B","L-Z","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[65,"A","A-K","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[65,"B","L-Z","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[66,"A","A-F","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[66,"B","G-M","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[66,"C","N-Z","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[67,"A","A-K","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[67,"B","L-Z","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[68,"U","A-Z","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[69,"U","A-Z","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[70,"A","A-K","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[70,"B","L-Z","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[71,"A","A-I","ETS INGENIERIA Y DISEÑO INDUSTRIAL","RONDA VALENCIA 3","28012 MADRID"],[71,"B","J-Z","ETS INGENIERIA Y DISEÑO INDUSTRIAL","RONDA VALENCIA 3","28012 MADRID"],[72,"A","A-K","ETS INGENIERIA Y DISEÑO INDUSTRIAL","RONDA VALENCIA 3","28012 MADRID"],[72,"B","L-Z","ETS INGENIERIA Y DISEÑO INDUSTRIAL","RONDA VALENCIA 3","28012 MADRID"],[73,"A","A-K","COLEGIO SALESIANOS DE ATOCHA","RONDA ATOCHA 27","28012 MADRID"],[73,"B","L-Z","COLEGIO SALESIANOS DE ATOCHA","RONDA ATOCHA 27","28012 MADRID"],[74,"A","A-K","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[74,"B","L-Z","CENTRO DOTACIONAL INTEGRADO ARGANZUELA","CALLE CANARIAS 17","28045 MADRID"],[75,"A","A-K","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[75,"B","L-Z","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[77,"U","A-Z","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[78,"U","A-Z","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[79,"A","A-K","COLEGIO SALESIANOS DE ATOCHA","RONDA ATOCHA 27","28012 MADRID"],[79,"B","L-Z","COLEGIO SALESIANOS DE ATOCHA","RONDA ATOCHA 27","28012 MADRID"],[80,"U","A-Z","COLEGIO SALESIANOS DE ATOCHA","RONDA ATOCHA 27","28012 MADRID"],[81,"U","A-Z","COLEGIO SALESIANOS DE ATOCHA","RONDA ATOCHA 27","28012 MADRID"],[82,"U","A-Z","CEIP MENENDEZ Y PELAYO","CALLE MENDEZ ALVARO 16","28045 MADRID"],[83,"A","A-L","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[83,"B","M-Z","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[85,"A","A-L","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[85,"B","M-Z","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[86,"A","A-L","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[86,"B","M-Z","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[87,"A","A-K","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[87,"B","L-Z","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[88,"U","A-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[89,"U","A-Z","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[90,"A","A-L","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[90,"B","M-Z","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[91,"U","A-Z","COLEGIO SAN JAVIER","PASEO SANTA MARIA DE LA CABEZA 85","28045 MADRID"],[92,"A","A-K","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[92,"B","L-Z","CEIP SAN EUGENIO Y SAN ISIDRO","CALLE PEÑUELAS 31","28005 MADRID"],[93,"A","A-K","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[93,"B","L-Z","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[94,"A","A-K","CEIP LEGADO CRESPO","PASEO ACACIAS 2","28005 MADRID"],[94,"B","L-Z","CEIP LEGADO CRESPO","PASEO ACACIAS 2","28005 MADRID"],[95,"A","A-K","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[95,"B","L-Z","CEIP JOAQUIN COSTA","PASEO PONTONES 8","28005 MADRID"],[96,"A","A-K","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[96,"B","L-Z","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[97,"U","A-Z","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[98,"A","A-K","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[98,"B","L-Z","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[99,"A","A-K","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[99,"B","L-Z","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[100,"A","A-K","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[100,"B","L-Z","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[101,"A","A-K","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[101,"B","L-Z","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[102,"A","A-L","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[102,"B","M-Z","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[103,"A","A-K","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[103,"B","L-Z","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[104,"A","A-K","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[104,"B","L-Z","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[105,"A","A-K","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[105,"B","L-Z","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[106,"A","A-L","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[106,"B","M-Z","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[107,"A","A-K","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[107,"B","L-Z","CEIP TOMAS BRETON","CALLE ALEJANDRO DUMAS 4","28005 MADRID"],[108,"U","A-Z","I.E.S. JUAN DE LA CIERVA","CALLE CAOBA 1","28005 MADRID"],[109,"A","A-K","CEIP LEGADO CRESPO","PASEO ACACIAS 2","28005 MADRID"],[109,"B","L-Z","CEIP LEGADO CRESPO","PASEO ACACIAS 2","28005 MADRID"],[110,"A","A-K","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[110,"B","L-Z","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"],[111,"A","A-K","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[111,"B","L-Z","C.C. CASA DEL RELOJ-NAVE DE TERNERAS","PASEO CHOPERA 10","28045 MADRID"],[112,"A","A-L","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[112,"B","M-Z","CEIP MIGUEL DE UNAMUNO","CALLE ALICANTE 5","28045 MADRID"],[113,"A","A-L","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[113,"B","M-Z","CEIP PLACIDO DOMINGO","CALLE TEJO 5","28045 MADRID"],[114,"U","A-Z","CEIP TIRSO DE MOLINA","CALLE BRONCE 1 C","28045 MADRID"]]};
+const ORDER = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+const $ = id => document.getElementById(id);
+const norm = s => (s||"").trim().toUpperCase().normalize("NFC").replace(/Ñ/g,"#").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/#/g,"Ñ");
+const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function inRange(letter, range){
+  const [a,b] = range.split("-"); const i = ORDER.indexOf(letter);
+  return i >= ORDER.indexOf(a) && i <= ORDER.indexOf(b);
+}
+function render(m){
+  const [s,mesa,int,local,dir,cp] = m;
+  const code = "02-" + String(s).padStart(3,"0") + "-" + mesa;
+  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dir + ", " + cp);
+  let h = `<div class="step">Vota en</div>
+   <div class="mesa">${esc(code)}</div>
+   <div class="local">${esc(local)}</div>
+   <div class="dir">${esc(dir)} · ${esc(cp)}</div>
+   <div style="height:12px"></div>
+   <a class="btn" href="${maps}" target="_blank" rel="noopener">Cómo llegar ↗</a>
+   <div class="kv"><div><small>Sección</small><b>${s}</b></div><div><small>Mesa · apellidos</small><b>${esc(mesa)} · ${esc(int)}</b></div></div>`;
+  const same = DATA.mesas.filter(x => x[0]===s && x!==m);
+  if(same.length){
+    h += `<details class="others"><summary>Otras mesas de la sección ${s}</summary><table>` +
+      same.map(x=>`<tr><td><b>${esc(x[1])}</b></td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join("") + `</table></details>`;
+  }
+  $("out").innerHTML = h; $("out").hidden = false;
+  $("out").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("f").addEventListener("submit", e => {
+  e.preventDefault(); $("err").innerHTML = ""; $("out").hidden = true;
+  const raw = norm($("sec").value), ini = norm($("ini").value).charAt(0);
+  const fail = t => $("err").innerHTML = `<div class="err">${t}</div>`;
+  let sec, mesaLetter = null;
+  const code = raw.match(/^(\d{1,2})\D+(\d{1,3})(?:\D+([A-Z]))?$/);
+  if(code){
+    if(+code[1] !== 2) return fail("Ese código es del distrito " + (+code[1]) + ". Esta herramienta solo tiene Arganzuela (distrito 02).");
+    sec = +code[2]; mesaLetter = code[3] || null;
+  } else if(/^\d{1,3}$/.test(raw)) sec = +raw;
+  else return fail("Escribe el número de sección (p. ej. 59) o el código del INE (p. ej. 02-059-U).");
+  const ms = DATA.mesas.filter(x => x[0] === sec);
+  if(!ms.length) return fail("No encuentro la sección " + sec + " en Arganzuela.");
+  let m = mesaLetter ? ms.find(x => x[1] === mesaLetter) : null;
+  if(!m){
+    if(ms.length === 1) m = ms[0];
+    else if(!ini || ORDER.indexOf(ini) < 0) return fail("La sección " + sec + " tiene varias mesas: indica la inicial del primer apellido.");
+    else m = ms.find(x => inRange(ini, x[2]));
+  }
+  if(!m) return fail("No encuentro mesa para esa inicial.");
+  render(m);
+});
+$("sec").addEventListener("keydown", e => { if(e.key === "Enter" && !$("ini").value && /^\s*\d{1,3}\s*$/.test($("sec").value)){ e.preventDefault(); $("ini").focus(); }});
+</script>
+</body>
+</html>
